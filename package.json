@@ -1,0 +1,32 @@
+{
+  "name": "taobao-compare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "淘宝天猫跨店商品对比工具：选店铺、搜关键词，多家店的商品并排比较。Compare products across Taobao and Tmall stores side by side.",
+  "keywords": [
+    "taobao",
+    "tmall",
+    "price-comparison",
+    "product-comparison",
+    "shopping",
+    "淘宝",
+    "天猫",
+    "比价",
+    "商品对比"
+  ],
+  "homepage": "https://github.com/seansongx/taobao-compare#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seansongx/taobao-compare.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "patchright": "1.66.1"
+  }
+}

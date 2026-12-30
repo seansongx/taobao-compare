@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>商品对比</title>
+<style>
+  :root { --ink: #1c2430; --sub: #6b7480; --line: #e2e5e9; --bg: #f5f6f7; --denim: #2f4b73; --price: #b8431f; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; color: var(--ink); background: var(--bg); font: 14px/1.5 "Microsoft YaHei", "PingFang SC", sans-serif; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--denim); outline-offset: 2px; }
+  header { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); padding: 12px 24px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+  .row + .row { margin-top: 10px; }
+  .group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .label { color: var(--sub); margin-right: 2px; }
+  .tab { border: 0; background: none; padding: 4px 2px; font-size: 17px; color: var(--sub); border-bottom: 2px solid transparent; }
+  .tab[aria-pressed="true"] { color: var(--ink); font-weight: 700; border-color: var(--denim); }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 3px 10px; }
+  .chip[aria-pressed="true"] { background: var(--denim); border-color: var(--denim); color: #fff; }
+  .chip small { opacity: .7; }
+  input[type="number"] { width: 76px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  select { padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .link { border: 0; background: none; padding: 0; color: var(--denim); text-decoration: underline; }
+  .push { margin-left: auto; color: var(--sub); }
+  main { padding: 20px 24px 60px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+  .shop-row { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; background: #fff; border-radius: 8px; padding: 10px 0 6px 14px; }
+  .shop-row + .shop-row { margin-top: 10px; }
+  .shop-row h2 { font-size: 15px; margin: 4px 0; }
+  .shop-row .note { display: block; }
+  .avatar { flex: none; width: 34px; height: 34px; border-radius: 6px; overflow: hidden; background: #e8eef6; color: var(--denim); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .arrows { display: flex; gap: 6px; margin-top: 10px; }
+  .arrows button { width: 36px; height: 32px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .strip { display: flex; gap: 10px; overflow-x: auto; padding: 2px 14px 6px 2px; }
+  .mini { position: relative; flex: 0 0 148px; }
+  .mini .photo { aspect-ratio: 5 / 6; border-radius: 6px; overflow: hidden; }
+  .mini.liked .photo { box-shadow: 0 0 0 2px var(--denim); }
+  .mini .price { font-size: 16px; }
+  .mini .note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini button { position: absolute; top: 6px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); padding: 0; }
+  .mini .like { right: 6px; }
+  .mini .hide { left: 6px; }
+  .card { background: #fff; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+  .card.liked { box-shadow: 0 0 0 2px var(--denim); }
+  .photo { display: block; aspect-ratio: 3 / 4; background: #eceef0; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .info { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .price { font-size: 20px; font-weight: 700; color: var(--price); }
+  .note { font-size: 12px; color: var(--sub); }
+  .title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .actions { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
+  .actions button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 5px 0; }
+  .like { flex: 1; }
+  .liked .like { background: var(--denim); border-color: var(--denim); color: #fff; }
+  .hide { width: 64px; color: var(--sub); }
+  .empty { padding: 80px 20px; text-align: center; color: var(--sub); }
+  .compare { overflow-x: auto; background: #fff; border-radius: 8px; }
+  table { border-collapse: collapse; }
+  th, td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { position: sticky; left: 0; background: #fff; color: var(--sub); font-weight: 400; white-space: nowrap; }
+  td { width: 250px; min-width: 250px; }
+  td .photo { border-radius: 6px; overflow: hidden; }
+  td textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; resize: vertical; }
+  .lowest { font-size: 12px; background: #e8eef6; color: var(--denim); border-radius: 4px; padding: 1px 6px; margin-left: 6px; }
+  #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: 8px; padding: 10px 16px; display: flex; gap: 16px; }
+  #toast button { border: 0; background: none; color: #fff; text-decoration: underline; padding: 0; }
+  @media (max-width: 600px) {
+    header { position: static; padding: 12px; }
+    main { padding: 12px 12px 60px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .push { margin-left: 0; }
+    .shop-row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-left: 10px; }
+    .arrows { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <a id="back" href="/" hidden>← 选店采集</a>
+    <button class="tab" id="tab-wall">图片墙</button>
+    <button class="tab" id="tab-compare"></button>
+    <span class="push" id="captured"></span>
+  </div>
+  <div id="filters">
+    <div class="row" style="margin-top:10px">
+      <div class="group" id="gender"><span class="label">款式</span></div>
+      <div class="group" id="fit"><span class="label" title="按商品标题识别；选多个时需同时满足">版型（可多选）</span></div>
+    </div>
+    <div class="row">
+      <div class="group" id="shop"><span class="label">店铺</span></div>
+      <div class="group">
+        <span class="label">价格</span>
+        <input type="number" id="min" min="0" placeholder="最低" aria-label="最低价">
+        <span>-</span>
+        <input type="number" id="max" min="0" placeholder="最高" aria-label="最高价">
+      </div>
+      <label class="group"><span class="label">排序</span>
+        <select id="sort">
+          <option value="mix">默认</option>
+          <option value="asc">价格从低到高</option>
+          <option value="desc">价格从高到低</option>
+          <option value="sales">付款人数最多</option>
+        </select>
+      </label>
+      <button class="chip" id="group">每店一行</button>
+      <button class="link" id="reset">清空筛选</button>
+      <span class="push"><span id="count"></span> <button class="link" id="restore"></button></span>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="wall"></div>
+  <div id="compare" class="compare" hidden></div>
+  <div id="empty" class="empty" hidden></div>
+</main>
+<div id="toast" role="status" hidden><span></span><button>撤销</button></div>
+
+<script>
+const ITEMS = /*DATA*/[];
+const KEYWORD = /*KEYWORD*/"";
+const AVATARS = /*AVATARS*/{};
+const FITS = ['直筒', '宽松', '阔腿/廓形', '修身', '锥形', '微喇/靴形', '未分类'].filter((v) => ITEMS.some((p) => p.fits.includes(v)));
+const SHOPS = [...new Set(ITEMS.map((p) => p.shop))];
+const MAX_LIKED = 6;
+const KEY = KEYWORD === '牛仔裤' ? 'jeans-compare-v1' : `compare-v1-${KEYWORD}`;
+const $ = (id) => document.getElementById(id);
+
+const DEFAULT_FILTERS = { gender: '男款', fits: [], shops: [], min: '', max: '', sort: 'mix', group: true };
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch {}
+const state = { liked: [], hidden: [], notes: {}, ...saved, filters: { ...DEFAULT_FILTERS, ...saved.filters }, view: 'wall' };
+// 从采集结果链接进来时，只显示本次采集的店铺，并清掉上次留下的其他筛选
+const linkedShops = new URLSearchParams(location.search).getAll('shop').filter((s) => SHOPS.includes(s));
+if (linkedShops.length) state.filters = { ...DEFAULT_FILTERS, gender: state.filters.gender, shops: linkedShops };
+const byId = new Map(ITEMS.map((p) => [p.id, p]));
+state.liked = state.liked.filter((id) => byId.has(id));
+state.filters.fits = state.filters.fits.filter((v) => FITS.includes(v));
+
+function save() {
+  const { liked, hidden, notes, filters } = state;
+  try { localStorage.setItem(KEY, JSON.stringify({ liked, hidden, notes, filters })); } catch {}
+}
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+const yuan = (n) => (n == null ? '价格未知' : `¥${n}`);
+const toggle = (list, value) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
+const genderOk = (p, g) => g === '全部' || p.gender === g || (g !== '童装' && ['男女同款', '未标明'].includes(p.gender));
+
+function avatar(name, src) {
+  const box = el('span', { className: 'avatar', ariaHidden: 'true' }, [...name][0].toUpperCase());
+  if (src) {
+    const img = el('img', { src, alt: '', loading: 'lazy' });
+    img.onerror = () => { box.textContent = [...name][0].toUpperCase(); };
+    box.replaceChildren(img);
+  }
+  return box;
+}
+function photo(p) {
+  const img = el('img', { src: p.image, alt: p.title, loading: 'lazy' });
+  return el('a', { className: 'photo', href: p.url, target: '_blank', rel: 'noopener noreferrer', title: '打开淘宝商品页' }, img);
+}
+
+// 选多个版型时要同时满足
+const fitOk = (p, fits) => fits.every((v) => p.fits.includes(v));
+
+function passes(p, skipFit) {
+  const f = state.filters;
+  if (state.hidden.includes(p.id) || !genderOk(p, f.gender)) return false;
+  if (f.shops.length && !f.shops.includes(p.shop)) return false;
+  if (f.min !== '' && !(p.price >= Number(f.min))) return false;
+  if (f.max !== '' && !(p.price != null && p.price <= Number(f.max))) return false;
+  if (skipFit) return true;
+  return fitOk(p, f.fits);
+}
+
+function sorted(list) {
+  const s = state.filters.sort;
+  if (s === 'asc') return list.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+  if (s === 'desc') return list.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
+  if (s === 'sales') return list.sort((a, b) => b.sales - a.sales);
+  const queues = SHOPS.map((shop) => list.filter((p) => p.shop === shop));
+  const out = [];
+  for (let i = 0; out.length < list.length; i++) for (const q of queues) if (q[i]) out.push(q[i]);
+  return out;
+}
+
+let toastTimer;
+function toast(text, undo) {
+  $('toast').hidden = false;
+  $('toast').firstElementChild.textContent = text;
+  const button = $('toast').lastElementChild;
+  button.hidden = !undo;
+  button.onclick = () => { $('toast').hidden = true; undo(); };
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 5000);
+}
+
+function like(p) {
+  if (!state.liked.includes(p.id) && state.liked.length >= MAX_LIKED) {
+    toast(`最多同时对比 ${MAX_LIKED} 款，请先移除一款`);
+    return;
+  }
+  state.liked = toggle(state.liked, p.id);
+  render();
+}
+
+function hide(p) {
+  const before = { liked: state.liked, hidden: state.hidden };
+  state.hidden = [...state.hidden, p.id];
+  state.liked = state.liked.filter((id) => id !== p.id);
+  render();
+  toast('已隐藏这款', () => { Object.assign(state, before); render(); });
+}
+
+function chips(id, options, isOn, onClick) {
+  const box = $(id);
+  box.querySelectorAll('.chip').forEach((c) => c.remove());
+  for (const { value, count } of options) {
+    const b = el('button', { className: 'chip', onclick: () => { onClick(value); render(); } }, value);
+    if (count != null) b.append(' ', el('small', {}, String(count)));
+    b.setAttribute('aria-pressed', isOn(value));
+    box.append(b);
+  }
+}
+
+function renderFilters() {
+  const f = state.filters;
+  const base = ITEMS.filter((p) => passes(p, true));
+  chips('gender', ['男款', '女款', '童装', '全部'].filter((v) => v !== '童装' || ITEMS.some((p) => p.gender === v)).map((value) => ({ value })), (v) => f.gender === v, (v) => { f.gender = v; });
+  chips('fit', FITS.map((value) => ({ value, count: base.filter((p) => fitOk(p, [...new Set([...f.fits, value])])).length })),
+    (v) => f.fits.includes(v), (v) => { f.fits = toggle(f.fits, v); });
+  chips('shop', SHOPS.map((value) => ({ value })), (v) => f.shops.includes(v), (v) => { f.shops = toggle(f.shops, v); });
+  for (const k of ['min', 'max', 'sort']) if ($(k).value !== f[k]) $(k).value = f[k];
+}
+
+function miniCard(p) {
+  const liked = state.liked.includes(p.id);
+  const likeButton = el('button', { className: 'like', title: liked ? '移出对比' : '加入对比', ariaLabel: `加入对比：${p.title}`, onclick: () => like(p) }, liked ? '♥' : '♡');
+  likeButton.setAttribute('aria-pressed', liked);
+  const link = photo(p);
+  link.title = p.title;
+  return el('article', { className: liked ? 'mini liked' : 'mini' },
+    link,
+    el('button', { className: 'hide', title: '隐藏', ariaLabel: `隐藏：${p.title}`, onclick: () => hide(p) }, '✕'),
+    likeButton,
+    el('div', { className: 'price', title: p.priceNotes.join('，') }, yuan(p.price)),
+    el('div', { className: 'note' }, [p.fits.join(' · '), p.salesText].filter(Boolean).join('　')));
+}
+
+function shopRow(shop, list) {
+  const prices = list.map((p) => p.price).filter((n) => n != null);
+  const strip = el('div', { className: 'strip' }, ...list.map(miniCard));
+  strip.dataset.shop = shop;
+  const move = (dir) => strip.scrollBy({ left: dir * strip.clientWidth * 0.9, behavior: 'smooth' });
+  return el('section', { className: 'shop-row' },
+    el('div', {},
+      avatar(shop, AVATARS[shop]),
+      el('h2', {}, shop),
+      el('span', { className: 'note' }, `${list.length} 款`),
+      el('span', { className: 'note' }, prices.length ? `¥${Math.min(...prices)} - ¥${Math.max(...prices)}` : ''),
+      el('div', { className: 'arrows' },
+        el('button', { ariaLabel: `${shop} 向左`, onclick: () => move(-1) }, '←'),
+        el('button', { ariaLabel: `${shop} 向右`, onclick: () => move(1) }, '→'))),
+    list.length ? strip : el('p', { className: 'note' }, '这家店没有符合条件的商品'));
+}
+function card(p) {
+  const liked = state.liked.includes(p.id);
+  const likeButton = el('button', { className: 'like', onclick: () => like(p) }, liked ? '♥ 已加入' : '♡ 加入对比');
+  likeButton.setAttribute('aria-pressed', liked);
+  return el('article', { className: liked ? 'card liked' : 'card' },
+    photo(p),
+    el('div', { className: 'info' },
+      el('div', {}, el('span', { className: 'price' }, yuan(p.price)), ' ', el('span', { className: 'note' }, p.priceNotes.join('，'))),
+      el('div', { className: 'title', title: p.title }, p.title),
+      el('div', { className: 'note' }, `${p.shop}　${p.fits.join(' · ')}`),
+      el('div', { className: 'note' }, p.salesText),
+      el('div', { className: 'actions' }, likeButton, el('button', { className: 'hide', onclick: () => hide(p) }, '✕ 隐藏'))));
+}
+
+let lastFilterKey;
+function renderWall() {
+  const list = sorted(ITEMS.filter((p) => passes(p)));
+  $('count').textContent = `${list.length} 款`;
+  $('restore').textContent = `恢复已隐藏的 ${state.hidden.length} 款`;
+  $('restore').hidden = state.hidden.length === 0;
+  $('group').setAttribute('aria-pressed', state.filters.group);
+  // 加入、隐藏后保持每行的滚动位置；筛选或排序变化时回到开头
+  const filterKey = JSON.stringify(state.filters);
+  const scroll = new Map();
+  if (filterKey === lastFilterKey) for (const s of $('wall').querySelectorAll('.strip')) scroll.set(s.dataset.shop, s.scrollLeft);
+  lastFilterKey = filterKey;
+  const shops = state.filters.shops.length ? SHOPS.filter((s) => state.filters.shops.includes(s)) : SHOPS;
+  $('wall').hidden = false;
+  $('wall').replaceChildren(...(state.filters.group
+    ? shops.map((shop) => shopRow(shop, list.filter((p) => p.shop === shop)))
+    : [el('div', { className: 'grid' }, ...list.map(card))]));
+  for (const s of $('wall').querySelectorAll('.strip')) s.scrollLeft = scroll.get(s.dataset.shop) ?? 0;
+  return list.length;
+}
+
+function renderCompare() {
+  const list = state.liked.map((id) => byId.get(id));
+  const prices = list.map((p) => p.price).filter((n) => n != null);
+  const lowest = list.length > 1 ? Math.min(...prices) : null;
+  const rows = [
+    ['', (p) => [photo(p)]],
+    ['价格', (p) => [
+      el('span', { className: 'price' }, yuan(p.price)),
+      ...(p.price != null && p.price === lowest ? [el('span', { className: 'lowest' }, '最低')] : []),
+      el('div', { className: 'note' }, p.priceNotes.join('，')),
+    ]],
+    ['店铺', (p) => [p.shop]],
+    ['版型', (p) => [p.fits.join(' · '), el('div', { className: 'note' }, '按标题识别，非商家填写')]],
+    ['款式', (p) => [p.gender]],
+    ['付款人数', (p) => [p.salesText || '未显示']],
+    ['面料', () => [el('span', { className: 'note' }, '未获取')]],
+    ['尺码', () => [el('span', { className: 'note' }, '未获取')]],
+    ['标题', (p) => [p.title]],
+    ['备注', (p) => [el('textarea', {
+      value: state.notes[p.id] ?? '',
+      placeholder: '如：颜色好看，裤长待确认',
+      ariaLabel: `备注：${p.title}`,
+      oninput: (e) => { state.notes[p.id] = e.target.value; save(); },
+    })]],
+    ['', (p) => [
+      el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer' }, '去淘宝看'), '　',
+      el('button', { className: 'link', onclick: () => like(p) }, '移出对比'),
+    ]],
+  ];
+  $('compare').replaceChildren(el('table', {}, el('tbody', {},
+    ...rows.map(([name, cell]) => el('tr', {}, el('th', { scope: 'row' }, name), ...list.map((p) => el('td', {}, ...cell(p))))))));
+  return list.length;
+}
+
+function render() {
+  save();
+  const wall = state.view === 'wall';
+  $('tab-wall').setAttribute('aria-pressed', wall);
+  $('tab-compare').setAttribute('aria-pressed', !wall);
+  $('tab-compare').textContent = `候选对比 (${state.liked.length})`;
+  $('filters').hidden = !wall;
+  if (wall) renderFilters();
+  const n = wall ? renderWall() : renderCompare();
+  $('wall').hidden = !wall || n === 0;
+  $('compare').hidden = wall || n === 0;
+  $('empty').hidden = n > 0;
+  $('empty').textContent = wall ? '没有符合条件的商品，放宽价格或版型试试。' : '还没有候选。在图片墙里点“加入对比”。';
+}
+
+$('tab-wall').onclick = () => { state.view = 'wall'; render(); };
+$('tab-compare').onclick = () => { state.view = 'compare'; render(); scrollTo(0, 0); };
+for (const k of ['min', 'max', 'sort']) $(k).oninput = (e) => { state.filters[k] = e.target.value; render(); };
+$('reset').onclick = () => { state.filters = { ...DEFAULT_FILTERS, fits: [], shops: [] }; render(); };
+$('group').onclick = () => { state.filters.group = !state.filters.group; render(); };
+$('restore').onclick = () => { state.hidden = []; render(); };
+document.title = `${KEYWORD}对比`;
+$('back').hidden = !location.protocol.startsWith('http');
+$('fit').hidden = FITS.length < 2;
+const oldest = ITEMS.map((p) => p.time).sort()[0];
+$('captured').textContent = oldest ? `价格采集于 ${new Date(oldest).toLocaleString('zh-CN')}，以结算页为准` : '';
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+# taobao-compare：淘宝天猫跨店商品对比工具
+
+在多家淘宝、天猫店铺里搜索同一类商品，把结果放到一个页面并排对比，不用在店铺之间来回切换。数据只存在你自己的电脑上。
+
+**English:** A local tool to compare products across multiple Taobao and Tmall stores side by side. Pick your stores, enter a keyword, and browse price, fit and sales in one page. Includes an OpenCode agent skill. The interface is in Chinese.
+
+## 功能
+
+- **跨店对比**：每家店一行，横向滚动，同一套筛选和排序，方便比较价格和款式
+- **选择店铺**：导入淘宝关注的店铺，或通过店名、店铺链接、商品链接添加
+- **店名逐字核对**：只保留店名完全一致的商品，排除名字相似的店铺
+- **本地筛选**：按价格、男女款、版型、店铺筛选，按价格或付款人数排序
+- **候选清单**：收藏最多 6 款并排细看，可写备注、隐藏不喜欢的商品
+- **AI 对话操作**：自带 OpenCode skill，直接说"从优衣库和 Gap 找 300 以内的男款直筒牛仔裤"
+
+适合买衣服、牛仔裤、卫衣、鞋包等需要货比三家的场景。版型筛选目前针对裤装，其他品类可以按价格、店铺等条件对比。
+
+## 安装
+
+需要 Windows、[Node.js](https://nodejs.org/) 24.2 或更高版本，以及 Google Chrome。
+
+```powershell
+git clone https://github.com/seansongx/taobao-compare.git
+cd taobao-compare
+npm install
+```
+
+## 使用
+
+1. 双击 `start.cmd`，浏览器会打开 `http://127.0.0.1:5178/`。
+2. 点"检查登录"，需要时在弹出的 Chrome 窗口里自己登录淘宝，完成后再点一次。
+3. 点"从淘宝导入关注"，或手动添加店铺。
+4. 输入要找的商品，勾选店铺，点"开始采集"。一次最多 10 家。
+5. 点"查看采集结果"开始对比。
+
+采集窗口用完会自动关闭。遇到登录或验证时会停下并保留窗口，由你手动处理。
+
+### 命令行
+
+```powershell
+node cli.js shops
+node cli.js add "Gap官方旗舰店"
+node cli.js collect 牛仔裤 "Gap官方旗舰店"
+node cli.js list 牛仔裤 --gender 男款 --fit 直筒 --max 300 --sort price
+```
+
+运行 `node cli.js help` 查看全部命令。
+
+### 在 OpenCode 里使用
+
+用 [OpenCode](https://opencode.ai/) 打开本项目，直接说出需求即可。skill 位于 `.opencode/skills/taobao-compare`。
+
+## 常见问题
+
+**怎么同时对比多家淘宝店铺的商品？**
+添加这几家店，输入商品关键词并采集，结果页会把每家店排成一行。
+
+**显示的价格是到手价吗？**
+不一定。这是搜索页显示的价格，可能已含优惠或淘金币抵扣，以结算页为准。
+
+**能对比面料、尺码和评价吗？**
+目前不能，需要点进商品页查看。版型和男女款是按商品标题识别的，可能不准。
+
+**为什么某家店的商品不全？**
+每家店只读取搜索结果第一页。
+
+**数据会上传吗？**
+本工具不会把数据上传到自己的服务器。店铺列表、采集结果和登录状态都保存在项目目录，商品图片从淘宝的图片服务器加载。如果通过 AI 对话使用，对话中涉及的商品信息会发送给你所用的模型服务。
+
+## 风险和限制
+
+- 仅供个人学习和购物参考，请遵守淘宝、天猫的服务条款，不要用于批量采集或商业用途。
+- 自动化访问可能触发验证或账号限制，风险由使用者自行承担。
+- 本项目使用 [Patchright](https://github.com/Kaliiiiiiiiii-Vinyzu/patchright) 控制浏览器，不会自动处理验证码，也不会下单或付款。
+- `.browser-profile/` 保存着你的淘宝登录状态，不要分享或上传。
+- 淘宝页面改版后可能无法读取，主要需要修改 `taobao.js`。
+
+本项目与淘宝、天猫、阿里巴巴没有任何关联。

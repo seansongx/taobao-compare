@@ -1,0 +1,14 @@
+node_modules/
+
+# 登录状态、店铺列表和采集数据，都是个人数据
+.browser-profile/
+shops.json
+results/
+对比*.html
+*.tmp
+
+# 本机配置和笔记
+opencode.json
+方案记录.md
+*.log
+*.tmp.mjs
