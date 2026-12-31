@@ -69,10 +69,16 @@ node cli.js list 牛仔裤 --gender 男款 --fit 直筒 --max 300 --sort price
 
 ## 风险和限制
 
-- 仅供个人学习和购物参考，请遵守淘宝、天猫的服务条款，不要用于批量采集或商业用途。
+- 仅供个人学习和购物参考，**禁止商用**。请遵守淘宝、天猫的服务条款，不要用于批量采集。
 - 自动化访问可能触发验证或账号限制，风险由使用者自行承担。
 - 本项目使用 [Patchright](https://github.com/Kaliiiiiiiiii-Vinyzu/patchright) 控制浏览器，不会自动处理验证码，也不会下单或付款。
 - `.browser-profile/` 保存着你的淘宝登录状态，不要分享或上传。
 - 淘宝页面改版后可能无法读取，主要需要修改 `taobao.js`。
 
 本项目与淘宝、天猫、阿里巴巴没有任何关联。
+
+## 许可证
+
+[PolyForm Noncommercial 1.0.0](LICENSE)：可以免费用于个人学习、研究等非商业用途，也可以修改和分享，**不得用于商业用途**。以许可证英文原文为准。
+
+**License:** Free for noncommercial use only. Commercial use is not permitted.

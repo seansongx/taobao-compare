@@ -19,6 +19,7 @@
     "type": "git",
     "url": "git+https://github.com/seansongx/taobao-compare.git"
   },
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "engines": {
     "node": ">=24.2"
