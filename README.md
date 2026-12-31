@@ -2,7 +2,7 @@
 
 在多家淘宝、天猫店铺里搜索同一类商品，把结果放到一个页面并排对比，不用在店铺之间来回切换。数据只存在你自己的电脑上。
 
-**English:** A local tool to compare products across multiple Taobao and Tmall stores side by side. Pick your stores, enter a keyword, and browse price, fit and sales in one page. Includes an agent skill for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Trae, Qwen Code, Kimi Code, CodeBuddy, Qoder and more. The interface is in Chinese.
+**English:** A local tool to compare products across multiple Taobao and Tmall stores side by side. Pick your stores, enter a keyword, and browse price, fit and sales in one page. Includes an agent skill for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Trae, Qwen Code, Kimi Code, CodeBuddy, WorkBuddy, Qoder and more. The interface is in Chinese.
 
 ## 功能
 
@@ -11,7 +11,7 @@
 - **店名逐字核对**：只保留店名完全一致的商品，排除名字相似的店铺
 - **本地筛选**：按价格、男女款、版型、店铺筛选，按价格或付款人数排序
 - **候选清单**：收藏最多 6 款并排细看，可写备注、隐藏不喜欢的商品
-- **AI 对话操作**：支持 Trae、通义 Qwen Code、Kimi Code、CodeBuddy、Qoder、Claude Code、Codex、Cursor 等工具，直接说"从优衣库和 Gap 找 300 以内的男款直筒牛仔裤"
+- **AI 对话操作**：支持 Trae、通义 Qwen Code、Kimi Code、CodeBuddy、WorkBuddy、Qoder、Claude Code、Codex、Cursor 等工具，直接说"从优衣库和 Gap 找 300 以内的男款直筒牛仔裤"
 
 适合买衣服、牛仔裤、卫衣、鞋包等需要货比三家的场景。版型筛选目前针对裤装，其他品类可以按价格、店铺等条件对比。
 
@@ -58,6 +58,7 @@ node cli.js list 牛仔裤 --gender 男款 --fit 直筒 --max 300 --sort price
 | [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/)（阿里通义） | `.agents/skills/` |
 | [Kimi Code CLI](https://moonshotai.github.io/kimi-cli/zh/customization/skills.html)（月之暗面） | `.agents/skills/`、`.claude/skills/` |
 | [CodeBuddy](https://www.codebuddy.cn/docs/cli/skills)（腾讯） | `.codebuddy/skills/` |
+| [WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Project)（腾讯） | `.codebuddy/skills/` |
 | [Qoder](https://docs.qoder.com/zh/extensions/skills) | `.qoder/skills/` |
 | 通义灵码 Lingma（阿里） * | `.lingma/skills/` |
 | CodeArts（华为云） * | `.codeartsdoer/skills/` |
@@ -75,7 +76,7 @@ node cli.js list 牛仔裤 --gender 男款 --fit 直筒 --max 300 --sort price
 | [OpenCode](https://opencode.ai/docs/skills) | `.agents/skills/` |
 | 其他支持 `AGENTS.md` 的工具 | `AGENTS.md` |
 
-目录按各工具的官方文档设置，带 * 的依据 [skills CLI 的支持列表](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)。还没有逐个实测，遇到问题欢迎提 issue。Trae、CodeBuddy 等工具需要先信任本项目目录才会加载。只能在本机运行，云端 agent 无法打开你电脑上的 Chrome。
+目录按各工具的官方文档设置，带 * 的依据 [skills CLI 的支持列表](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)。还没有逐个实测，遇到问题欢迎提 issue。Trae、CodeBuddy、WorkBuddy 等工具需要先信任本项目目录才会加载；WorkBuddy 要选择"正常打开"，并使用本机任务，不能用云端任务。只能在本机运行，云端 agent 无法打开你电脑上的 Chrome。
 ## 常见问题
 
 **怎么同时对比多家淘宝店铺的商品？**
