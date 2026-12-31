@@ -17,6 +17,18 @@
 
 ## 安装
 
+### 让 AI 帮你安装
+
+把下面这句话发给能在你电脑上执行命令的 AI 工具，比如 Trae、CodeBuddy、WorkBuddy、Qoder、Claude Code、Codex 或 Cursor：
+
+```text
+帮我安装 https://github.com/seansongx/taobao-compare ，先阅读仓库里的 INSTALL.md（https://raw.githubusercontent.com/seansongx/taobao-compare/main/INSTALL.md），再按里面的步骤操作。
+```
+
+装好后，用 AI 工具打开 `taobao-compare` 文件夹，新开一个会话就能使用。
+
+### 手动安装
+
 需要 Windows、[Node.js](https://nodejs.org/) 24.2 或更高版本，以及 Google Chrome。
 
 ```powershell
