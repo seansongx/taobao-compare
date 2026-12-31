@@ -1,6 +1,6 @@
 {
   "name": "taobao-compare",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "淘宝天猫跨店商品对比工具：选店铺、搜关键词，多家店的商品并排比较。Compare products across Taobao and Tmall stores side by side.",
   "keywords": [
