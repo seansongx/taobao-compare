@@ -6,6 +6,10 @@
 
 先完整阅读 [.agents/skills/taobao-compare/SKILL.md](.agents/skills/taobao-compare/SKILL.md)，按里面的流程和规则操作。所有操作都通过项目根目录的 `node cli.js` 完成。
 
+## 修改 skill
+
+完整内容只写在 `.agents/skills/` 里，其他目录（`.claude`、`.trae`、`.codebuddy`、`.qoder`、`.lingma`、`.codeartsdoer`）只是指向它的入口。改了 `description` 要同步到所有入口文件。
+
 ## 修改代码
 
 - Node.js 24.2 以上，ES modules，不需要构建。
