@@ -11,11 +11,14 @@ description: 在淘宝、天猫的多家店铺里搜索同一类商品，按价�
 
 工作目录必须是项目根目录，也就是本文件往上三级、含有 `cli.js` 的目录：
 
-```powershell
-[Console]::OutputEncoding = [Text.Encoding]::UTF8; node cli.js <命令>
+```
+node cli.js <命令>
 ```
 
-找不到 `node` 但装了 fnm 时，改用 `fnm exec --using=default node cli.js <命令>`。提示缺少 `patchright` 时，先运行 `npm install`。
+- 必须在用户自己的 Windows 电脑上运行，需要能打开 Chrome 窗口、访问 `127.0.0.1`。在云端环境里不能用，直接告诉用户。沙箱拦住时，请用户授权，不要换别的方式绕开。
+- PowerShell 里中文显示乱码时，在命令前加 `[Console]::OutputEncoding = [Text.Encoding]::UTF8;`。
+- 找不到 `node` 但装了 fnm 时，改用 `fnm exec --using=default node cli.js <命令>`。
+- 提示缺少 `patchright` 时，先运行 `npm install`。
 | 命令 | 作用 | 访问淘宝 |
 |---|---|---|
 | `shops [文字]` | 列出或查找店铺 | 否 |
@@ -29,7 +32,7 @@ description: 在淘宝、天猫的多家店铺里搜索同一类商品，按价�
 `list` 的选项：`--shop` `--gender 男款|女款|童装` `--fit`（可重复，需同时满足）`--text` `--min` `--max` `--sort price|sales` `--limit`。
 版型可用值：直筒、宽松、阔腿/廓形、修身、锥形、微喇/靴形、未分类。
 
-店名含单引号时用双引号包住，如 `"Levi's官方旗舰店"`。采集的超时时间设为 180000 毫秒。
+店名含单引号时用双引号包住，如 `"Levi's官方旗舰店"`。采集 10 家可能要 2 分钟左右，命令超时至少设为 3 分钟。
 
 ## 流程
 

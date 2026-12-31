@@ -2,7 +2,7 @@
 
 在多家淘宝、天猫店铺里搜索同一类商品，把结果放到一个页面并排对比，不用在店铺之间来回切换。数据只存在你自己的电脑上。
 
-**English:** A local tool to compare products across multiple Taobao and Tmall stores side by side. Pick your stores, enter a keyword, and browse price, fit and sales in one page. Includes an OpenCode agent skill. The interface is in Chinese.
+**English:** A local tool to compare products across multiple Taobao and Tmall stores side by side. Pick your stores, enter a keyword, and browse price, fit and sales in one page. Includes an agent skill for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and OpenCode. The interface is in Chinese.
 
 ## 功能
 
@@ -11,7 +11,7 @@
 - **店名逐字核对**：只保留店名完全一致的商品，排除名字相似的店铺
 - **本地筛选**：按价格、男女款、版型、店铺筛选，按价格或付款人数排序
 - **候选清单**：收藏最多 6 款并排细看，可写备注、隐藏不喜欢的商品
-- **AI 对话操作**：自带 OpenCode skill，直接说"从优衣库和 Gap 找 300 以内的男款直筒牛仔裤"
+- **AI 对话操作**：支持 Claude Code、Codex、Cursor、GitHub Copilot、Gemini CLI、OpenCode，直接说"从优衣库和 Gap 找 300 以内的男款直筒牛仔裤"
 
 适合买衣服、牛仔裤、卫衣、鞋包等需要货比三家的场景。版型筛选目前针对裤装，其他品类可以按价格、店铺等条件对比。
 
@@ -46,10 +46,21 @@ node cli.js list 牛仔裤 --gender 男款 --fit 直筒 --max 300 --sort price
 
 运行 `node cli.js help` 查看全部命令。
 
-### 在 OpenCode 里使用
+### 在 AI 编程工具里使用
 
-用 [OpenCode](https://opencode.ai/) 打开本项目，直接说出需求即可。skill 位于 `.opencode/skills/taobao-compare`。
+用下面任一工具打开本项目，直接说出需求即可，比如"从优衣库和 Gap 找 300 以内的男款直筒牛仔裤"。没有自动触发时，可以点名让它使用 `taobao-compare` 这个 skill。
 
+| 工具 | 读取位置 |
+|---|---|
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` |
+| [Codex](https://developers.openai.com/codex/skills) | `.agents/skills/` |
+| [Cursor](https://cursor.com/docs/context/skills) | `.agents/skills/` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `.agents/skills/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `.agents/skills/` |
+| [OpenCode](https://opencode.ai/docs/skills) | `.agents/skills/` |
+| 其他支持 `AGENTS.md` 的工具 | `AGENTS.md` |
+
+目录按各工具的官方文档设置，还没有逐个实测，遇到问题欢迎提 issue。只能在本机运行，云端 agent 无法打开你电脑上的 Chrome。
 ## 常见问题
 
 **怎么同时对比多家淘宝店铺的商品？**
