@@ -103,7 +103,7 @@ export async function createApp({ taobao, dataDir, delayMs = 3000 }) {
 
     async collect({ keyword, names }) {
       const word = String(keyword ?? '').trim();
-      if (!word || word.length > 40) throw new UserError('请输入要找的商品，比如 牛仔裤');
+      if (!word || word.length > 40) throw new UserError('请输入要找的商品，比如 牛仔裤、笔记本电脑');
       const queue = shops.filter((s) => Array.isArray(names) && names.includes(s.name));
       if (queue.length === 0) throw new UserError('请至少选一家店');
       if (queue.length > MAX_SHOPS) throw new UserError(`一次最多选 ${MAX_SHOPS} 家`);
@@ -203,7 +203,7 @@ export async function createApp({ taobao, dataDir, delayMs = 3000 }) {
         return send(200, 'text/html', await fs.readFile(path.join(ROOT, 'app.html'), 'utf8'));
       }
       if (req.method === 'GET' && url.pathname === '/compare') {
-        const { html } = await renderPage(url.searchParams.get('keyword') ?? '', resultsDir, shops);
+        const { html } = await renderPage(url.searchParams.get('keyword') ?? '', dataDir, shops);
         return send(200, 'text/html', html);
       }
       if (req.method === 'GET' && url.pathname === '/api/state') {

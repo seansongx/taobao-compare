@@ -4,6 +4,7 @@ node_modules/
 .browser-profile/
 shops.json
 results/
+categories/
 对比*.html
 *.tmp
 
