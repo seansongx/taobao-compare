@@ -39,7 +39,7 @@
   .arrows { display: flex; gap: 6px; margin-top: 10px; }
   .arrows button { width: 36px; height: 32px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
   .strip { display: flex; gap: 10px; overflow-x: auto; padding: 2px 14px 6px 2px; }
-  .mini { position: relative; flex: 0 0 148px; }
+  .mini { position: relative; flex: 0 0 148px; min-width: 0; }
   .mini .photo { aspect-ratio: 5 / 6; border-radius: 6px; overflow: hidden; }
   .mini.liked .photo { box-shadow: 0 0 0 2px var(--denim); }
   .mini .price { font-size: 16px; }
@@ -269,7 +269,8 @@ function miniCard(p) {
     el('button', { className: 'hide', title: '隐藏', ariaLabel: `隐藏：${p.title}`, onclick: () => hide(p) }, '✕'),
     likeButton,
     el('div', { className: 'price', title: p.priceNotes.join('，') }, yuan(p.price)),
-    el('div', { className: 'note' }, [tagText(p), p.salesText].filter(Boolean).join('　')));
+    el('div', { className: 'note', title: tagText(p) }, tagText(p)),
+    el('div', { className: 'note' }, p.salesText));
 }
 
 function shopRow(shop, list) {
