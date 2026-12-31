@@ -42,7 +42,11 @@
 </head>
 <body>
 <main>
-  <h1>选店采集</h1>
+  <div class="row" style="margin-bottom:18px">
+    <h1 style="margin:0">选店采集</h1>
+    <span class="push"></span>
+    <button class="link note" id="quit">退出程序</button>
+  </div>
 
   <section>
     <form class="row" id="collect">
@@ -213,7 +217,7 @@ function render(force) {
   $('view').hidden = job.running || !job.resultUrl;
   $('view').href = job.resultUrl;
   $('log').replaceChildren(...job.log.map((t) => el('li', {}, t)));
-  $('login').disabled = $('import').disabled = job.running;
+  $('login').disabled = $('import').disabled = $('quit').disabled = job.running;
   $('history').hidden = keywords.length === 0;
   $('keywords').replaceChildren(...keywords.map((k) => el('a', { href: `/compare?keyword=${encodeURIComponent(k)}` }, k)));
 }
@@ -227,6 +231,12 @@ async function refresh() {
 $('keyword').oninput = () => { if (state) render(); };
 $('collect').onsubmit = (e) => { e.preventDefault(); post('collect', { keyword: $('keyword').value, names: [...selected] }); };
 $('stop').onclick = () => post('stop');
+let stopped = false;
+$('quit').onclick = async () => {
+  if (!(await post('quit'))) return;
+  stopped = true;
+  document.querySelector('main').replaceChildren(el('h1', {}, '已退出'), el('p', {}, '可以关闭这个页面了。下次使用时双击 start.cmd。'));
+};
 $('login').onclick = () => post('login');
 $('import').onclick = () => post('import');
 $('clear').onclick = () => { selected.clear(); save(); render(true); };
@@ -245,6 +255,7 @@ $('add').onsubmit = async (e) => {
   if (await addShop($('new-shop').value.trim())) $('new-shop').value = '';
 };
 (async function poll() {
+  if (stopped) return;
   const offline = '连接不上本地服务，请重新运行 start.cmd';
   try {
     await refresh();

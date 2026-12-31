@@ -3,11 +3,13 @@ cd /d "%~dp0"
 where node >nul 2>nul && goto node
 where fnm >nul 2>nul && goto fnm
 echo Node.js not found. Install it from https://nodejs.org/
-goto end
+goto failed
 :node
-node server.js
-goto end
+node launch.js || goto failed
+exit /b 0
 :fnm
-fnm exec --using=default node server.js
-:end
+fnm exec --using=default node launch.js || goto failed
+exit /b 0
+:failed
 pause
+exit /b 1

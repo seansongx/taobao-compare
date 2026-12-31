@@ -13,7 +13,7 @@ const MAX_SHOPS = 10;
 
 class UserError extends Error {}
 
-export async function createApp({ taobao, dataDir, delayMs = 3000 }) {
+export async function createApp({ taobao, dataDir, delayMs = 3000, onQuit = () => {} }) {
   const resultsDir = path.join(dataDir, 'results');
   const shopsFile = path.join(dataDir, 'shops.json');
   const job = { running: false, type: '', message: '', log: [], blocked: false, keyword: '', suggest: null, suggestAvatar: '', resultUrl: '' };
@@ -170,6 +170,11 @@ export async function createApp({ taobao, dataDir, delayMs = 3000 }) {
         else job.message = '已登录，可以开始采集';
       });
     },
+    async quit() {
+      if (job.running) throw new UserError('有任务正在进行，请等它结束或先停止');
+      setTimeout(onQuit, 200);
+    },
+
     async stop() {
       if (job.running && job.type === 'collect') {
         job.message = '正在停止';
@@ -227,7 +232,11 @@ export async function createApp({ taobao, dataDir, delayMs = 3000 }) {
 if (import.meta.main) {
   const port = 5178;
   const taobao = createTaobao(path.join(ROOT, '.browser-profile'));
-  const server = await createApp({ taobao, dataDir: ROOT });
+  const quit = async () => {
+    await taobao.close().catch(() => {});
+    process.exit();
+  };
+  const server = await createApp({ taobao, dataDir: ROOT, onQuit: quit });
   const address = `http://127.0.0.1:${port}/`;
   const openPage = () => spawn('explorer.exe', [address], { stdio: 'ignore', detached: true }).unref();
   server.on('error', (error) => {
@@ -236,11 +245,8 @@ if (import.meta.main) {
     openPage();
   });
   server.listen(port, '127.0.0.1', () => {
-    console.log(`已启动：${address}\n关闭这个窗口即可退出`);
+    console.log(`已启动：${address}`);
     openPage();
   });
-  process.once('SIGINT', async () => {
-    await taobao.close().catch(() => {});
-    process.exit();
-  });
+  process.once('SIGINT', quit);
 }
